@@ -64,29 +64,36 @@ export default function Page() {
       score: Math.floor(Math.random() * 35) + 60,
       issues: [
         {
-          title: "Images Not Optimized",
+          title: "Images Not Optimized for Mobile",
           description:
-            "Some images are larger than necessary for mobile screens",
+            "Several images appear to be served at desktop sizes on smaller screens, which increases page weight and can slow down the first meaningful paint on mobile networks.",
           severity: "warning",
-          suggestion: "Use responsive images and compress for mobile devices",
+          suggestion:
+            "Serve responsive image sizes, convert heavy assets to WebP or AVIF, and lazy-load below-the-fold media.",
         },
         {
-          title: "Buttons Too Small",
-          description: "Some tap targets are below the recommended 48x48px",
+          title: "Tap Targets Are Too Small",
+          description:
+            "A few buttons and interactive elements are smaller than the recommended touch target size, which can cause accidental taps and poor mobile usability.",
+          severity: "error",
+          suggestion:
+            "Increase padding, spacing, and minimum hit area so key controls are easier to tap on phones.",
+        },
+        {
+          title: "Mobile Text Readability Needs Improvement",
+          description:
+            "Some text blocks may be difficult to scan on smaller devices if the font size, line-height, or spacing becomes too tight after the page compresses.",
           severity: "warning",
-          suggestion: "Increase button sizes to meet accessibility standards",
+          suggestion:
+            "Use a mobile-first type scale, slightly larger line-height, and avoid dense text blocks on narrow screens.",
         },
         {
-          title: "Fast Mobile Load",
-          description: "Page loads quickly on mobile connections",
-          severity: "success",
-          suggestion: "Maintain current optimization practices",
-        },
-        {
-          title: "Font Size Compliant",
-          description: "Text is readable on all mobile devices",
-          severity: "success",
-          suggestion: "Continue using responsive typography",
+          title: "Mobile Performance Can Be Leaner",
+          description:
+            "The page may still ship unnecessary scripts or effects to mobile users, which can increase execution time and delay interaction readiness on slower connections.",
+          severity: "info",
+          suggestion:
+            "Trim unused scripts, defer non-critical animations, and keep the mobile bundle as small as possible.",
         },
       ],
     };
@@ -98,27 +105,51 @@ export default function Page() {
       issues: [
         {
           title: "Meta Description Missing",
-          description: "Some pages are missing SEO meta descriptions",
+          description:
+            "Some pages do not appear to have unique meta descriptions, which reduces click-through appeal in search results and can make snippets less relevant.",
           severity: "error",
-          suggestion: "Add unique meta descriptions to all important pages",
+          suggestion:
+            "Write a distinct meta description for each important page with the primary keyword and a clear value proposition.",
         },
         {
           title: "Large JavaScript Bundle",
-          description: "JavaScript file size is above optimal thresholds",
+          description:
+            "The desktop experience may be carrying more JavaScript than necessary, which increases download time and can make the page feel slower before hydration completes.",
           severity: "warning",
-          suggestion: "Code splitting and lazy loading can reduce bundle size",
+          suggestion:
+            "Split non-critical features into smaller chunks, lazy-load heavy components, and remove unused dependencies.",
         },
         {
-          title: "Valid Schema Markup",
-          description: "Structured data is properly implemented",
-          severity: "success",
-          suggestion: "Keep structured data updated and valid",
+          title: "Title Tags Could Be More Descriptive",
+          description:
+            "If title tags are generic or repeated across pages, search engines may have a harder time understanding page intent and users may see less compelling results.",
+          severity: "warning",
+          suggestion:
+            "Make each title tag unique, concise, and keyword-aligned for the page topic.",
         },
         {
-          title: "Proper Heading Hierarchy",
-          description: "Heading structure follows best practices",
-          severity: "success",
-          suggestion: "Maintain proper heading hierarchy for accessibility",
+          title: "Heading Hierarchy Needs Review",
+          description:
+            "A few sections may rely on headings out of order or repeat the same heading level too often, which weakens document structure for SEO and accessibility.",
+          severity: "warning",
+          suggestion:
+            "Keep one clear H1, then use H2 and H3 headings in a logical nested order across the page.",
+        },
+        {
+          title: "Image Alt Text Coverage Is Incomplete",
+          description:
+            "Some images may not include descriptive alt text, which reduces accessibility and removes useful context for image search and screen readers.",
+          severity: "info",
+          suggestion:
+            "Add concise, descriptive alt text to meaningful images and leave decorative images empty if they are purely visual.",
+        },
+        {
+          title: "Schema Markup Could Be Expanded",
+          description:
+            "Structured data may exist, but additional schema types or richer properties could improve how search engines interpret the page and its content.",
+          severity: "info",
+          suggestion:
+            "Validate current schema and add relevant markup such as Organization, Breadcrumb, Article, or Product where applicable.",
         },
       ],
     };
